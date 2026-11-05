@@ -2,9 +2,9 @@ export const PRODUCT = {
   id: "creative-canvas-handmade-painting",
   name: "Creative Canvas Handmade Painting",
   shortName: "Creative Canvas",
-  price: 5000,
+  price: 20000,
   discountPercent: 5,
-  salePrice: 4750,
+  salePrice: 19000,
   currency: "NPR",
   deliveryText: "Delivery charge is confirmed according to your location",
 } as const;
