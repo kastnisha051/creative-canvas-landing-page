@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-manrope: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-cormorant: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ink: #1d2622;
+  --cream: #f7f2e8;
+  --paper: #fffdf8;
+  --terracotta: #a84f35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-manrope);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: #fff;
+  background: var(--terracotta);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(168, 79, 53, 0.35);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.24em] text-terracotta;
+  }
+
+  .display-title {
+    @apply font-display text-5xl font-medium leading-[0.95] tracking-[-0.035em] sm:text-6xl lg:text-7xl;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-medium leading-tight tracking-[-0.025em] sm:text-5xl;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-bold text-white shadow-lg shadow-terracotta/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#8f3f2b] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/20 bg-white/70 px-6 py-3 text-sm font-bold text-ink backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-white;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-bold text-ink;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-base text-ink shadow-sm outline-none transition placeholder:text-ink/35 focus:border-terracotta focus:ring-4 focus:ring-terracotta/10;
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-in {
+  animation: float-in 0.75s ease both;
+}
+
+.art-crop {
+  background-image: url("/images/creative-canvas-gallery.png");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: var(--art-position, 0% 0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
