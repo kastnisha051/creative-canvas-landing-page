@@ -136,15 +136,16 @@ export function ProductLanding() {
     <main className="overflow-hidden">
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="page-shell flex h-20 items-center justify-between">
-          <a href="#top" className="flex items-center gap-3" aria-label="Creative Canvas home">
-            <span className="grid size-10 place-items-center rounded-full border border-white/30 bg-white/15 font-display text-xl text-white backdrop-blur">
-              C
-            </span>
-            <span className="text-sm font-extrabold uppercase tracking-[0.17em] text-white">
-              Creative Canvas
-            </span>
+          <a href="#top" className="rounded-xl bg-cream/95 px-2.5 py-1.5 shadow-lg backdrop-blur" aria-label="Creative Canvas home">
+            <img
+              src="/images/creative-canvas-logo.png"
+              alt="Creative Canvas — Nepa Art and Craft"
+              className="h-auto w-32 sm:w-48"
+              width="2172"
+              height="724"
+            />
           </a>
-          <button className="secondary-button !border-white/30 !bg-white/10 !text-white hover:!bg-white/20" onClick={goToCheckout}>
+          <button className="secondary-button !border-white/30 !bg-white/10 !px-4 !text-white hover:!bg-white/20 sm:!px-6" onClick={goToCheckout}>
             Order now <ArrowRight size={16} />
           </button>
         </div>
@@ -416,8 +417,16 @@ export function ProductLanding() {
       <footer className="bg-ink py-10 text-white/60">
         <div className="page-shell flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-display text-xl text-white">Nepa Art and Craft</p>
-            <p className="mt-1">Bringing art to life, one painting at a time.</p>
+            <div className="inline-block rounded-xl bg-cream px-3 py-2">
+              <img
+                src="/images/creative-canvas-logo.png"
+                alt="Creative Canvas — Nepa Art and Craft"
+                className="h-auto w-52"
+                width="2172"
+                height="724"
+              />
+            </div>
+            <p className="mt-3">Bringing art to life, one painting at a time.</p>
           </div>
           <a className="transition hover:text-white" href="mailto:kasalawatnisha051@gmail.com">kasalawatnisha051@gmail.com</a>
           <p>© {new Date().getFullYear()} Creative Canvas</p>
