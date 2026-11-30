@@ -50,31 +50,23 @@ export function CheckoutForm() {
     setSubmitError("");
 
     try {
-      if (process.env.NEXT_PUBLIC_PREVIEW_MODE === "true") {
-        const previewOrder = {
-          orderId: `PREVIEW-${Date.now().toString().slice(-6)}`,
-          productName: PRODUCT.name,
-          quantity,
-          totalPrice: total,
-          paymentMethod: "Cash On Delivery",
-        };
-        await new Promise((resolve) => window.setTimeout(resolve, 700));
-        sessionStorage.setItem("creativeCanvasOrder", JSON.stringify(previewOrder));
-        router.push(`/thank-you?order=${encodeURIComponent(previewOrder.orderId)}`);
-        return;
-      }
+      const payload = { ...fields, productId: PRODUCT.id, quantity };
+      const signature = JSON.stringify(payload);
+      let requestId = crypto.randomUUID();
+      try {
+        const prior = JSON.parse(sessionStorage.getItem("creativeCanvasPendingOrder") || "null");
+        if (prior?.signature === signature && typeof prior.requestId === "string") requestId = prior.requestId;
+        sessionStorage.setItem("creativeCanvasPendingOrder", JSON.stringify({ signature, requestId }));
+      } catch { /* A fresh ID still permits checkout if storage is unavailable. */ }
 
       const response = await fetch("/api/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...fields,
-          productId: PRODUCT.id,
-          quantity,
-        }),
+        body: JSON.stringify({ ...payload, requestId }),
       });
       const result = (await response.json()) as {
         success?: boolean;
+        emailSent?: boolean;
         message?: string;
         order?: { orderId: string; productName: string; quantity: number; totalPrice: number; paymentMethod: string };
       };
@@ -83,7 +75,10 @@ export function CheckoutForm() {
         throw new Error(result.message || "We could not submit your order. Please try again.");
       }
 
-      sessionStorage.setItem("creativeCanvasOrder", JSON.stringify(result.order));
+      try {
+        sessionStorage.setItem("creativeCanvasOrder", JSON.stringify({ ...result.order, emailSent: result.emailSent }));
+        sessionStorage.removeItem("creativeCanvasPendingOrder");
+      } catch { /* The server has already saved the order. */ }
       router.push(`/thank-you?order=${encodeURIComponent(result.order.orderId)}`);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "We could not submit your order. Please try again.");

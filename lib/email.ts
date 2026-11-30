@@ -77,14 +77,14 @@ function customerEmail(order: OrderRecord, brand: string, supportEmail: string) 
   `);
 }
 
-export async function sendOrderEmails(order: OrderRecord) {
+export async function sendOrderEmails(order: OrderRecord, sent: { business: boolean; customer: boolean } = { business: false, customer: false }) {
   const smtpHost = required("SMTP_HOST");
   const smtpPort = Number(required("SMTP_PORT"));
   const smtpUser = required("SMTP_USER");
   const smtpPass = required("SMTP_PASS");
   const businessEmailAddress = required("BUSINESS_EMAIL");
   const from = required("EMAIL_FROM");
-  const brand = process.env.BRAND_NAME?.trim() || "Art and Craft";
+  const brand = process.env.BRAND_NAME?.trim() || "Creative Canvas";
 
   if (!Number.isInteger(smtpPort) || smtpPort < 1) throw new Error("SMTP_PORT must be a valid port number.");
 
@@ -93,17 +93,19 @@ export async function sendOrderEmails(order: OrderRecord) {
     port: smtpPort,
     secure: smtpPort === 465,
     auth: { user: smtpUser, pass: smtpPass },
+    connectionTimeout: 10000,
+    socketTimeout: 15000,
   });
 
-  await Promise.all([
-    transporter.sendMail({
+  const results = await Promise.allSettled([
+    sent.business ? Promise.resolve() : transporter.sendMail({
       from,
       to: businessEmailAddress,
       replyTo: order.email,
       subject: `New Product Order Received - ${order.orderId}`,
       html: businessEmail(order, brand),
     }),
-    transporter.sendMail({
+    sent.customer ? Promise.resolve() : transporter.sendMail({
       from,
       to: order.email,
       replyTo: businessEmailAddress,
@@ -111,4 +113,5 @@ export async function sendOrderEmails(order: OrderRecord) {
       html: customerEmail(order, brand, businessEmailAddress),
     }),
   ]);
+  return { business: results[0].status === "fulfilled", customer: results[1].status === "fulfilled" };
 }

@@ -12,6 +12,7 @@ type OrderSummary = {
   quantity: number;
   totalPrice: number;
   paymentMethod: string;
+  emailSent?: boolean;
 };
 
 export function ThankYouContent() {
@@ -53,7 +54,7 @@ export function ThankYouContent() {
             </div>
           ) : (
             <div className="rounded-2xl bg-cream px-5 py-4 text-center text-sm leading-6 text-ink/60">
-              Your order details were sent to your email. Keep that message for your records.
+              Keep your order reference for your records. Contact us if you need help with your order.
             </div>
           )}
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -65,7 +66,7 @@ export function ThankYouContent() {
             <div className="rounded-2xl bg-cream p-5">
               <Mail size={20} className="text-terracotta" />
               <p className="mt-3 font-bold">Check your inbox</p>
-              <p className="mt-1 text-sm leading-6 text-ink/55">We have emailed your order confirmation and reference number.</p>
+              <p className="mt-1 text-sm leading-6 text-ink/55">{order?.emailSent ? "Your confirmation email has been sent. Please also check your spam folder." : "Your order is saved. If your confirmation email does not arrive, contact us with your order reference."}</p>
             </div>
           </div>
           <Link href="/" className="secondary-button mt-7 w-full"><ArrowLeft size={17} /> Back to Home</Link>
