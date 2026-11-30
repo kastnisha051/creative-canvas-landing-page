@@ -139,7 +139,7 @@ export function ProductLanding() {
           <a href="#top" className="rounded-xl bg-cream/95 px-2.5 py-1.5 shadow-lg backdrop-blur" aria-label="Creative Canvas home">
             <img
               src="/images/creative-canvas-logo.png"
-              alt="Creative Canvas — Nepa Art and Craft"
+              alt="Creative Canvas — Art and Craft"
               className="h-auto w-32 sm:w-48"
               width="2172"
               height="724"
@@ -420,7 +420,7 @@ export function ProductLanding() {
             <div className="inline-block rounded-xl bg-cream px-3 py-2">
               <img
                 src="/images/creative-canvas-logo.png"
-                alt="Creative Canvas — Nepa Art and Craft"
+                alt="Creative Canvas — Art and Craft"
                 className="h-auto w-52"
                 width="2172"
                 height="724"

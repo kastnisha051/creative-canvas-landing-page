@@ -84,7 +84,7 @@ export async function sendOrderEmails(order: OrderRecord) {
   const smtpPass = required("SMTP_PASS");
   const businessEmailAddress = required("BUSINESS_EMAIL");
   const from = required("EMAIL_FROM");
-  const brand = process.env.BRAND_NAME?.trim() || "Nepa Art and Craft";
+  const brand = process.env.BRAND_NAME?.trim() || "Art and Craft";
 
   if (!Number.isInteger(smtpPort) || smtpPort < 1) throw new Error("SMTP_PORT must be a valid port number.");
 
